@@ -1,6 +1,7 @@
-import pygame
 import random
 import sys
+
+import pygame
 
 pygame.init()
 
@@ -92,7 +93,7 @@ animation_timer = 0.0
 frame_duration = 0.06
 frame_indexmorethan4 = 0
 approve_btn = pygame.Rect(0, 445, 108, 100)
-elev_btn = pygame.Rect(900, 500, 100, 165)
+elev_btn = pygame.Rect(1065, 970, 100, 165)
 # Игровые переменные
 
 inventory = []          
@@ -145,7 +146,11 @@ while running:
                 inventory.append ("перчатки")
                 print (inventory)
                 approve_btn = pygame.Rect(0, 9999, 0, 0)
-            if elev_btn.collidepoint(event.pos):
+            elev_btn_world_pos = (
+                event.pos[0] + int(camera.offset.x),
+                event.pos[1] + int(camera.offset.y),
+            )
+            if elev_btn.collidepoint(elev_btn_world_pos):
                 elvevator_up = True
                 animation_timer = 0 
                 frame_indexmorethan4 = 0
@@ -207,7 +212,11 @@ while running:
 
 
     is_hover_approve = approve_btn.collidepoint(mouse_pos)
-    is_hover_approve2 = elev_btn.collidepoint(mouse_pos)
+    mouse_world_pos = (
+        mouse_pos[0] + int(camera.offset.x),
+        mouse_pos[1] + int(camera.offset.y),
+    )
+    is_hover_approve2 = elev_btn.collidepoint(mouse_world_pos)
 
     
     screen.blit(main[frame_index], (130, 100))
@@ -230,8 +239,9 @@ while running:
     
     ui_surface.fill((0, 0, 0, 0))
 
-    pygame.draw.rect(Cool, (0, 0, 0, 0), approve_btn, border_radius=10)
-    pygame.draw.rect(ui_surface, (0, 0, 0, 0), elev_btn, border_radius=10)
+    pygame.draw.rect(Cool, (0, 0, 0, 100), approve_btn, border_radius=10)
+    elev_btn_screen = elev_btn.move(-int(camera.offset.x), -int(camera.offset.y))
+    pygame.draw.rect(ui_surface, (0, 0, 0, 100), elev_btn_screen, border_radius=10)
 
     screen.blit(ui_surface, (0, 0))
 
